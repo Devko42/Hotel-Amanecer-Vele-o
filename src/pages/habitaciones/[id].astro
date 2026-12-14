@@ -1,0 +1,255 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../../components/Footer.astro';
+import { habitacionesDefault, WHATSAPP_NUMBER, type Habitacion } from '../../data/habitaciones';
+
+export function getStaticPaths() {
+  return habitacionesDefault.map((hab) => ({
+    params: { id: hab.id },
+    props: { hab },
+  }));
+}
+
+interface Props {
+  hab: Habitacion;
+}
+
+const { hab } = Astro.props;
+const otrasHabitaciones = habitacionesDefault.filter((h) => h.id !== hab.id);
+const whatsappText = encodeURIComponent(
+  `Hola Hotel Ágata, me interesa la ${hab.nombre} ($${hab.precio.toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+);
+---
+
+<Layout title={`${hab.nombre} | Hotel Ágata`}>
+  <header class="sticky top-0 z-40 border-b border-stone-800/80 bg-stone-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="/" class="font-['Playfair_Display'] text-2xl font-bold tracking-wide text-amber-400">
+        Hotel Ágata
+      </a>
+      <a
+        href="/#habitaciones"
+        class="rounded-full border border-stone-700 px-4 py-2 text-sm text-stone-200 transition hover:border-amber-500 hover:text-amber-400"
+      >
+        ← Volver a habitaciones
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-12" data-room-id={hab.id}>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <span id="roomCap" class="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300">
+          {hab.capacidad}
+        </span>
+        <h1 id="roomTitle" class="mt-3 font-['Playfair_Display'] text-3xl font-bold text-white md:text-5xl">
+          {hab.nombre}
+        </h1>
+      </div>
+      <div class="text-left md:text-right">
+        <span class="block text-xs text-stone-400">Tarifa por noche</span>
+        <span class="text-3xl font-bold text-amber-400">
+          <span id="roomPrice">${hab.precio.toLocaleString('es-CO')}</span>{' '}
+          <span class="text-sm font-normal text-stone-400">COP</span>
+        </span>
+      </div>
+    </div>
+
+    <section class="grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <div class="overflow-hidden rounded-2xl border border-stone-800 bg-stone-900">
+          <img
+            id="mainPhoto"
+            src={hab.galeria[0] || hab.imagen}
+            alt={hab.nombre}
+            class="h-[340px] w-full object-cover transition duration-300 md:h-[460px]"
+          />
+        </div>
+
+        <div id="thumbsContainer" class="mt-4 grid grid-cols-4 gap-3">
+          {hab.galeria.map((foto, index) => (
+            <button
+              type="button"
+              data-thumb-src={foto}
+              class={`overflow-hidden rounded-xl border-2 transition ${
+                index === 0 ? 'border-amber-500' : 'border-stone-800 hover:border-stone-600'
+              }`}
+            >
+              <img
+                src={foto}
+                alt={`${hab.nombre} foto ${index + 1}`}
+                class="h-20 w-full object-cover md:h-24"
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <aside class="flex flex-col justify-between rounded-2xl border border-stone-800 bg-stone-900/60 p-6 lg:col-span-4">
+        <div>
+          <h2 class="text-xl font-bold text-white">Sobre esta habitación</h2>
+          <p id="roomLongDesc" class="mt-3 text-sm leading-relaxed text-stone-300">
+            {hab.descripcion_larga}
+          </p>
+
+          <h3 class="mt-6 text-sm font-semibold uppercase tracking-wider text-amber-400">
+            Incluye
+          </h3>
+          <ul id="roomAmenities" class="mt-3 space-y-2.5 text-sm text-stone-300">
+            {hab.amenidades.map((item) => (
+              <li class="flex items-center gap-2">
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="mt-8 space-y-3 border-t border-stone-800 pt-6">
+          <a
+            href={`/?habitacion=${hab.id}#reservar`}
+            class="block w-full rounded-xl bg-amber-500 px-5 py-3.5 text-center font-semibold text-stone-950 transition hover:bg-amber-400"
+          >
+            Elegir fechas en el calendario
+          </a>
+          <a
+            id="roomWhatsappBtn"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappText}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block w-full rounded-xl bg-emerald-600 px-5 py-3.5 text-center font-semibold text-white transition hover:bg-emerald-500"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="mt-16 border-t border-stone-800 pt-12">
+      <h2 class="font-['Playfair_Display'] text-2xl font-bold text-white">
+        Otras habitaciones disponibles
+      </h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {otrasHabitaciones.map((otra) => (
+          <a
+            href={`/habitaciones/${otra.id}`}
+            data-other-card={otra.id}
+            class="group flex overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/60 transition hover:border-amber-500/60"
+          >
+            <img
+              data-other-img
+              src={otra.imagen}
+              alt={otra.nombre}
+              class="h-32 w-36 shrink-0 object-cover transition duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+            <div class="flex flex-col justify-center p-4">
+              <h3 data-other-name class="font-bold text-white group-hover:text-amber-400">{otra.nombre}</h3>
+              <p class="mt-1 text-xs text-stone-400">{otra.capacidad}</p>
+              <span data-other-price class="mt-2 text-sm font-semibold text-amber-400">
+                ${otra.precio.toLocaleString('es-CO')} / noche
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    import { supabase } from '../../lib/supabase';
+    import { WHATSAPP_NUMBER } from '../../data/habitaciones';
+
+    const mainEl = document.querySelector<HTMLElement>('main[data-room-id]');
+    const roomId = mainEl?.dataset.roomId;
+    const mainPhoto = document.getElementById('mainPhoto') as HTMLImageElement | null;
+    const thumbsContainer = document.getElementById('thumbsContainer');
+
+    function bindThumbnails() {
+      const thumbButtons = document.querySelectorAll<HTMLButtonElement>('[data-thumb-src]');
+      thumbButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const newSrc = btn.dataset.thumbSrc;
+          if (mainPhoto && newSrc) mainPhoto.src = newSrc;
+          thumbButtons.forEach((b) => {
+            b.classList.remove('border-amber-500');
+            b.classList.add('border-stone-800');
+          });
+          btn.classList.remove('border-stone-800');
+          btn.classList.add('border-amber-500');
+        });
+      });
+    }
+
+    async function syncRoomDetail() {
+      if (!supabase || !roomId) return;
+
+      const { data: allRooms } = await supabase.from('habitaciones').select('*');
+      if (!allRooms) return;
+
+      const live = allRooms.find((r) => r.id === roomId);
+      if (live) {
+        const titleEl = document.getElementById('roomTitle');
+        const capEl = document.getElementById('roomCap');
+        const priceEl = document.getElementById('roomPrice');
+        const longDescEl = document.getElementById('roomLongDesc');
+        const waBtn = document.getElementById('roomWhatsappBtn') as HTMLAnchorElement | null;
+
+        if (titleEl && live.nombre) titleEl.textContent = live.nombre;
+        if (capEl && live.capacidad) capEl.textContent = live.capacidad;
+        if (priceEl && typeof live.precio === 'number') {
+          priceEl.textContent = `$${live.precio.toLocaleString('es-CO')}`;
+        }
+        if (longDescEl && live.descripcion_larga) longDescEl.textContent = live.descripcion_larga;
+
+        if (waBtn) {
+          const txt = encodeURIComponent(
+            `Hola Hotel Ágata, me interesa la ${live.nombre} ($${Number(live.precio).toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+          );
+          waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
+        }
+
+        const fotos: string[] = Array.isArray(live.galeria) && live.galeria.length > 0
+          ? live.galeria
+          : live.imagen
+            ? [live.imagen]
+            : [];
+
+        if (fotos.length > 0 && mainPhoto && thumbsContainer) {
+          mainPhoto.src = fotos[0];
+          thumbsContainer.innerHTML = '';
+          fotos.forEach((foto, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.thumbSrc = foto;
+            btn.className = `overflow-hidden rounded-xl border-2 transition ${
+              idx === 0 ? 'border-amber-500' : 'border-stone-800 hover:border-stone-600'
+            }`;
+            btn.innerHTML = `<img src="${foto}" alt="${live.nombre} foto ${idx + 1}" class="h-20 w-full object-cover md:h-24" loading="lazy" />`;
+            thumbsContainer.appendChild(btn);
+          });
+          bindThumbnails();
+        }
+      }
+
+      allRooms.forEach((otra) => {
+        const card = document.querySelector(`[data-other-card="${otra.id}"]`);
+        if (!card) return;
+        const img = card.querySelector<HTMLImageElement>('[data-other-img]');
+        const name = card.querySelector('[data-other-name]');
+        const price = card.querySelector('[data-other-price]');
+        if (img && otra.imagen) img.src = otra.imagen;
+        if (name && otra.nombre) name.textContent = otra.nombre;
+        if (price && typeof otra.precio === 'number') {
+          price.textContent = `$${otra.precio.toLocaleString('es-CO')} / noche`;
+        }
+      });
+    }
+
+    bindThumbnails();
+    syncRoomDetail();
+  </script>
+</Layout>

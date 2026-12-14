@@ -1,0 +1,520 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
+---
+
+<Layout title="Hotel Ágata | Vélez, Santander">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-stone-800/80 bg-stone-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="#" class="font-['Playfair_Display'] text-2xl font-bold tracking-wide text-amber-400">
+        Hotel Ágata
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-stone-300 md:flex">
+        <a href="#habitaciones" class="transition hover:text-amber-400">Habitaciones</a>
+        <a href="#reservar" class="transition hover:text-amber-400">Reservar</a>
+        <a href="#ubicacion" class="transition hover:text-amber-400">Ubicación</a>
+      </nav>
+      <a
+        href="#reservar"
+        class="rounded-full bg-amber-500 px-5 py-2 text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+      >
+        Reservar ahora
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden border-b border-stone-800">
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-30"
+      style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80');"
+    >
+    </div>
+    <div class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
+      <span class="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-1 text-xs font-medium uppercase tracking-widest text-amber-300">
+        Vélez, Santander
+      </span>
+      <h1 class="mt-4 max-w-2xl font-['Playfair_Display'] text-4xl font-bold leading-tight text-white md:text-6xl">
+        Descanso y calidez en el corazón de Vélez
+      </h1>
+      <p class="mt-5 max-w-xl text-base text-stone-300 md:text-lg">
+        Ubicados en la Carrera 6ª # 8A-20. Selecciona tus fechas en nuestro calendario interactivo y confirma tu estadía al instante por WhatsApp.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="#reservar"
+          class="rounded-xl bg-amber-500 px-6 py-3.5 font-semibold text-stone-950 transition hover:bg-amber-400"
+        >
+          Elegir fechas
+        </a>
+        <a
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Ágata, quiero consultar disponibilidad.')}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-stone-700 bg-stone-900/80 px-6 py-3.5 font-semibold text-white transition hover:border-emerald-500 hover:text-emerald-400"
+        >
+          Escribir por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Habitaciones -->
+  <section id="habitaciones" class="mx-auto max-w-6xl px-4 py-20">
+    <div class="mb-10">
+      <h2 class="font-['Playfair_Display'] text-3xl font-bold text-white md:text-4xl">
+        Nuestras Habitaciones
+      </h2>
+      <p class="mt-2 text-stone-400">
+        Haz clic en cualquier habitación para ver su galería completa de fotos y detalles.
+      </p>
+    </div>
+
+    <div id="roomsGrid" class="grid gap-6 md:grid-cols-3">
+      {habitacionesDefault.map((hab) => (
+        <article
+          data-room-card={hab.id}
+          class="group flex flex-col overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/70 transition hover:border-amber-500/50"
+        >
+          <a href={`/habitaciones/${hab.id}`} class="block overflow-hidden">
+            <img
+              data-room-img
+              src={hab.imagen}
+              alt={hab.nombre}
+              class="h-52 w-full object-cover transition duration-300 group-hover:scale-105"
+              loading="lazy"
+            />
+          </a>
+          <div class="flex flex-1 flex-col p-6">
+            <div class="flex items-start justify-between gap-2">
+              <a
+                data-room-name
+                href={`/habitaciones/${hab.id}`}
+                class="text-xl font-bold text-white transition hover:text-amber-400"
+              >
+                {hab.nombre}
+              </a>
+              <span data-room-cap class="rounded-lg bg-stone-800 px-2.5 py-1 text-xs text-stone-300">
+                {hab.capacidad}
+              </span>
+            </div>
+            <p data-room-desc class="mt-3 flex-1 text-sm text-stone-400">{hab.descripcion}</p>
+            <div class="mt-6 flex items-center justify-between border-t border-stone-800 pt-4">
+              <div>
+                <span data-room-price class="text-xl font-bold text-amber-400">
+                  ${hab.precio.toLocaleString('es-CO')}
+                </span>
+                <span class="text-xs text-stone-400"> / noche</span>
+              </div>
+              <a
+                href={`/habitaciones/${hab.id}`}
+                class="rounded-lg bg-stone-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-amber-500 hover:text-stone-950"
+              >
+                Ver fotos →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Calendario Interactivo y Reserva -->
+  <section id="reservar" class="border-y border-stone-800 bg-stone-900/40 py-20">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="mb-10">
+        <h2 class="font-['Playfair_Display'] text-3xl font-bold text-white md:text-4xl">
+          Reserva tu Estadía
+        </h2>
+        <p class="mt-2 text-stone-400">
+          Haz clic en el día de llegada y luego en el día de salida para cotizar automáticamente.
+        </p>
+      </div>
+
+      <div class="grid gap-8 lg:grid-cols-12">
+        <!-- Calendario -->
+        <div class="rounded-2xl border border-stone-800 bg-stone-950 p-6 lg:col-span-7">
+          <div class="mb-6 flex items-center justify-between">
+            <button
+              id="prevMonth"
+              type="button"
+              class="rounded-lg border border-stone-800 px-3 py-1.5 text-sm text-stone-300 transition hover:border-amber-500 hover:text-white"
+            >
+              ← Anterior
+            </button>
+            <h3 id="calendarTitle" class="text-lg font-semibold capitalize text-white"></h3>
+            <button
+              id="nextMonth"
+              type="button"
+              class="rounded-lg border border-stone-800 px-3 py-1.5 text-sm text-stone-300 transition hover:border-amber-500 hover:text-white"
+            >
+              Siguiente →
+            </button>
+          </div>
+
+          <div class="mb-2 grid grid-cols-7 text-center text-xs font-medium text-stone-500">
+            <span>Dom</span>
+            <span>Lun</span>
+            <span>Mar</span>
+            <span>Mié</span>
+            <span>Jue</span>
+            <span>Vie</span>
+            <span>Sáb</span>
+          </div>
+
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 text-center text-sm"></div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-stone-800 pt-4 text-xs text-stone-400">
+            <div class="flex items-center gap-4">
+              <span class="flex items-center gap-1.5">
+                <span class="h-3 w-3 rounded-full bg-amber-500"></span> Entrada / Salida
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span class="h-3 w-3 rounded-full bg-amber-500/25"></span> Noches seleccionadas
+              </span>
+            </div>
+            <button id="clearDates" type="button" class="text-amber-400 hover:underline">
+              Limpiar fechas
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario y Resumen -->
+        <div class="rounded-2xl border border-stone-800 bg-stone-950 p-6 lg:col-span-5">
+          <h3 class="text-xl font-bold text-white">Detalles de la reserva</h3>
+
+          <div class="mt-5 space-y-4">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl border border-stone-800 bg-stone-900/70 p-3">
+                <span class="block text-xs text-stone-400">Llegada (Check-in)</span>
+                <strong id="checkinDisplay" class="mt-1 block text-sm text-white">Sin elegir</strong>
+              </div>
+              <div class="rounded-xl border border-stone-800 bg-stone-900/70 p-3">
+                <span class="block text-xs text-stone-400">Salida (Check-out)</span>
+                <strong id="checkoutDisplay" class="mt-1 block text-sm text-white">Sin elegir</strong>
+              </div>
+            </div>
+
+            <div>
+              <label for="roomSelect" class="mb-1.5 block text-xs font-medium text-stone-400">
+                Tipo de habitación
+              </label>
+              <select
+                id="roomSelect"
+                class="w-full rounded-xl border border-stone-800 bg-stone-900 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+              >
+                {habitacionesDefault.map((hab) => (
+                  <option value={hab.id} data-price={hab.precio}>
+                    {hab.nombre} (${hab.precio.toLocaleString('es-CO')} / noche)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="guestsInput" class="mb-1.5 block text-xs font-medium text-stone-400">
+                  Huéspedes
+                </label>
+                <select
+                  id="guestsInput"
+                  class="w-full rounded-xl border border-stone-800 bg-stone-900 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+                >
+                  <option value="1">1 persona</option>
+                  <option value="2" selected>2 personas</option>
+                  <option value="3">3 personas</option>
+                  <option value="4">4 personas</option>
+                </select>
+              </div>
+              <div>
+                <label for="guestName" class="mb-1.5 block text-xs font-medium text-stone-400">
+                  Tu nombre
+                </label>
+                <input
+                  id="guestName"
+                  type="text"
+                  placeholder="Ej. Carlos Pérez"
+                  class="w-full rounded-xl border border-stone-800 bg-stone-900 px-3.5 py-2.5 text-sm text-white placeholder:text-stone-600 focus:border-amber-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+              <div class="flex items-center justify-between text-sm text-stone-300">
+                <span id="nightsSummary">Selecciona tus fechas</span>
+                <span id="totalPrice" class="text-xl font-bold text-amber-400">$0 COP</span>
+              </div>
+            </div>
+
+            <button
+              id="whatsappReserveBtn"
+              type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 font-semibold text-white transition hover:bg-emerald-500"
+            >
+              Confirmar reserva por WhatsApp
+            </button>
+            <p id="formError" class="hidden text-center text-xs text-rose-400"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section id="ubicacion" class="mx-auto max-w-6xl px-4 py-20">
+    <div class="grid items-center gap-8 md:grid-cols-2">
+      <div>
+        <h2 class="font-['Playfair_Display'] text-3xl font-bold text-white">Ubicación y Contacto</h2>
+        <p class="mt-3 text-stone-400">
+          Encuéntranos en una zona central y tranquila de Vélez, Santander, con fácil acceso a comercio y puntos turísticos.
+        </p>
+        <ul class="mt-6 space-y-3 text-sm text-stone-300">
+          <li><strong class="text-amber-400">Dirección:</strong> Carrera 6ª # 8A-20, Vélez, Santander</li>
+          <li><strong class="text-amber-400">WhatsApp / Reservas:</strong> +57 322 321 0007</li>
+          <li><strong class="text-amber-400">Check-in / Check-out:</strong> 3:00 PM / 12:00 PM</li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-stone-800 bg-stone-900">
+        <iframe
+          title="Ubicación Hotel Ágata Vélez Santander"
+          src="https://www.google.com/maps?q=Carrera+6+%23+8A-20,+Velez,+Santander,+Colombia&output=embed"
+          class="h-72 w-full border-0"
+          loading="lazy"
+        >
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+
+  <!-- Botón flotante de WhatsApp -->
+  <a
+    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Ágata, necesito información sobre reservas.')}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp"
+    class="fixed right-5 bottom-5 z-50 flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-950/50 transition hover:scale-105 hover:bg-emerald-500"
+  >
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+    import { WHATSAPP_NUMBER } from '../data/habitaciones';
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    let currentMonth = today.getMonth();
+    let currentYear = today.getFullYear();
+    let checkinDate: Date | null = null;
+    let checkoutDate: Date | null = null;
+
+    const calendarTitle = document.getElementById('calendarTitle')!;
+    const calendarGrid = document.getElementById('calendarGrid')!;
+    const checkinDisplay = document.getElementById('checkinDisplay')!;
+    const checkoutDisplay = document.getElementById('checkoutDisplay')!;
+    const roomSelect = document.getElementById('roomSelect') as HTMLSelectElement;
+    const guestsInput = document.getElementById('guestsInput') as HTMLSelectElement;
+    const guestName = document.getElementById('guestName') as HTMLInputElement;
+    const nightsSummary = document.getElementById('nightsSummary')!;
+    const totalPrice = document.getElementById('totalPrice')!;
+    const formError = document.getElementById('formError')!;
+
+    const params = new URLSearchParams(window.location.search);
+    const preselectedRoom = params.get('habitacion');
+    if (preselectedRoom && Array.from(roomSelect.options).some((o) => o.value === preselectedRoom)) {
+      roomSelect.value = preselectedRoom;
+    }
+
+    const formatDate = (date: Date) =>
+      date.toLocaleDateString('es-CO', { day: '2-digit', month: 'short', year: 'numeric' });
+
+    const isSameDay = (a: Date | null, b: Date | null) =>
+      Boolean(a && b && a.getTime() === b.getTime());
+
+    function updateSummary() {
+      checkinDisplay.textContent = checkinDate ? formatDate(checkinDate) : 'Sin elegir';
+      checkoutDisplay.textContent = checkoutDate ? formatDate(checkoutDate) : 'Sin elegir';
+
+      if (checkinDate && checkoutDate) {
+        const nights = Math.round(
+          (checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24)
+        );
+        const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+        const pricePerNight = Number(selectedOption.dataset.price || 0);
+        const total = nights * pricePerNight;
+
+        nightsSummary.textContent = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+        totalPrice.textContent = `$${total.toLocaleString('es-CO')} COP`;
+      } else {
+        nightsSummary.textContent = checkinDate ? 'Elige fecha de salida' : 'Selecciona tus fechas';
+        totalPrice.textContent = '$0 COP';
+      }
+    }
+
+    // Sincroniza precios y fotos en vivo desde Supabase si está configurado
+    async function syncLiveRooms() {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from('habitaciones')
+        .select('*')
+        .order('orden', { ascending: true });
+
+      if (error || !data || data.length === 0) return;
+
+      data.forEach((hab) => {
+        const card = document.querySelector(`[data-room-card="${hab.id}"]`);
+        if (card) {
+          const img = card.querySelector<HTMLImageElement>('[data-room-img]');
+          const name = card.querySelector('[data-room-name]');
+          const cap = card.querySelector('[data-room-cap]');
+          const desc = card.querySelector('[data-room-desc]');
+          const price = card.querySelector('[data-room-price]');
+
+          if (img && hab.imagen) img.src = hab.imagen;
+          if (name && hab.nombre) name.textContent = hab.nombre;
+          if (cap && hab.capacidad) cap.textContent = hab.capacidad;
+          if (desc && hab.descripcion) desc.textContent = hab.descripcion;
+          if (price && typeof hab.precio === 'number') {
+            price.textContent = `$${hab.precio.toLocaleString('es-CO')}`;
+          }
+        }
+
+        const opt = Array.from(roomSelect.options).find((o) => o.value === hab.id);
+        if (opt) {
+          opt.dataset.price = String(hab.precio);
+          opt.textContent = `${hab.nombre} ($${Number(hab.precio).toLocaleString('es-CO')} / noche)`;
+        }
+      });
+
+      updateSummary();
+    }
+
+    function renderCalendar() {
+      const firstDay = new Date(currentYear, currentMonth, 1);
+      const lastDay = new Date(currentYear, currentMonth + 1, 0);
+
+      calendarTitle.textContent = firstDay.toLocaleDateString('es-CO', {
+        month: 'long',
+        year: 'numeric',
+      });
+
+      calendarGrid.innerHTML = '';
+
+      for (let i = 0; i < firstDay.getDay(); i++) {
+        calendarGrid.appendChild(document.createElement('div'));
+      }
+
+      for (let day = 1; day <= lastDay.getDate(); day++) {
+        const date = new Date(currentYear, currentMonth, day);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(day);
+
+        const isPast = date < today;
+        const isStart = isSameDay(date, checkinDate);
+        const isEnd = isSameDay(date, checkoutDate);
+        const isInRange =
+          checkinDate && checkoutDate && date > checkinDate && date < checkoutDate;
+
+        btn.className = 'h-10 rounded-lg font-medium transition ';
+
+        if (isPast) {
+          btn.disabled = true;
+          btn.className += 'cursor-not-allowed text-stone-700';
+        } else if (isStart || isEnd) {
+          btn.className += 'bg-amber-500 text-stone-950 font-bold';
+        } else if (isInRange) {
+          btn.className += 'bg-amber-500/20 text-amber-300';
+        } else {
+          btn.className += 'text-stone-200 hover:bg-stone-800';
+        }
+
+        if (!isPast) {
+          btn.addEventListener('click', () => {
+            formError.classList.add('hidden');
+            if (!checkinDate || (checkinDate && checkoutDate)) {
+              checkinDate = date;
+              checkoutDate = null;
+            } else if (date <= checkinDate) {
+              checkinDate = date;
+              checkoutDate = null;
+            } else {
+              checkoutDate = date;
+            }
+            renderCalendar();
+            updateSummary();
+          });
+        }
+
+        calendarGrid.appendChild(btn);
+      }
+    }
+
+    document.getElementById('prevMonth')?.addEventListener('click', () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('nextMonth')?.addEventListener('click', () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      renderCalendar();
+    });
+
+    document.getElementById('clearDates')?.addEventListener('click', () => {
+      checkinDate = null;
+      checkoutDate = null;
+      renderCalendar();
+      updateSummary();
+    });
+
+    roomSelect.addEventListener('change', updateSummary);
+
+    document.getElementById('whatsappReserveBtn')?.addEventListener('click', () => {
+      if (!checkinDate || !checkoutDate) {
+        formError.textContent = 'Por favor selecciona fecha de llegada y fecha de salida en el calendario.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      const nights = Math.round(
+        (checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24)
+      );
+      const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+      const roomLabel = selectedOption.textContent?.trim() || 'Habitación';
+      const total = nights * Number(selectedOption.dataset.price || 0);
+      const name = guestName.value.trim() || 'No especificado';
+
+      const message =
+        `Hola Hotel Ágata, quiero hacer una reserva:\n` +
+        `• Nombre: ${name}\n` +
+        `• Habitación: ${roomLabel}\n` +
+        `• Llegada: ${formatDate(checkinDate)}\n` +
+        `• Salida: ${formatDate(checkoutDate)} (${nights} ${nights === 1 ? 'noche' : 'noches'})\n` +
+        `• Huéspedes: ${guestsInput.value}\n` +
+        `• Total estimado: $${total.toLocaleString('es-CO')} COP`;
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+
+    renderCalendar();
+    updateSummary();
+    syncLiveRooms();
+  </script>
+</Layout>

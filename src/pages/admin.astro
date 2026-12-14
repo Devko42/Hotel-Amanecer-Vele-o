@@ -1,0 +1,376 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Panel Administrador | Hotel Ágata">
+  <header class="sticky top-0 z-40 border-b border-stone-800 bg-stone-950/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+      <div class="flex items-center gap-3">
+        <a href="/" class="font-['Playfair_Display'] text-xl font-bold text-amber-400">
+          Hotel Ágata
+        </a>
+        <span class="rounded-md bg-stone-800 px-2 py-0.5 text-xs text-stone-300">Admin</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-sm text-stone-400 transition hover:text-white">Ver sitio →</a>
+        <button
+          id="logoutBtn"
+          type="button"
+          class="hidden rounded-lg border border-stone-700 px-3 py-1.5 text-xs font-medium text-stone-300 transition hover:border-rose-500 hover:text-rose-400"
+        >
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-12">
+    <!-- Aviso si aún no está configurado .env -->
+    <div
+      id="notConfiguredBanner"
+      class="hidden rounded-2xl border border-amber-500/40 bg-amber-500/10 p-6 text-sm text-amber-200"
+    >
+      <h2 class="text-lg font-bold text-amber-400">Falta conectar Supabase</h2>
+      <p class="mt-2">
+        Para activar el inicio de sesión y guardar precios/fotos en vivo, crea el archivo
+        <code class="rounded bg-stone-900 px-1.5 py-0.5 text-amber-300">.env</code> con
+        <code class="rounded bg-stone-900 px-1.5 py-0.5 text-amber-300">PUBLIC_SUPABASE_URL</code> y
+        <code class="rounded bg-stone-900 px-1.5 py-0.5 text-amber-300">PUBLIC_SUPABASE_ANON_KEY</code>
+        (consulta los pasos en <code class="rounded bg-stone-900 px-1.5 py-0.5">README.md</code>).
+      </p>
+    </div>
+
+    <!-- Formulario de Login -->
+    <section id="loginSection" class="mx-auto max-w-md rounded-2xl border border-stone-800 bg-stone-900/70 p-8">
+      <h1 class="font-['Playfair_Display'] text-2xl font-bold text-white">Acceso Administrador</h1>
+      <p class="mt-2 text-sm text-stone-400">
+        Inicia sesión para actualizar precios, descripciones y fotos de las habitaciones.
+      </p>
+
+      <form id="loginForm" class="mt-6 space-y-4">
+        <div>
+          <label for="email" class="mb-1.5 block text-xs font-medium text-stone-400">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="admin@hotelagata.com"
+            class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="password" class="mb-1.5 block text-xs font-medium text-stone-400">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
+          />
+        </div>
+        <button
+          id="loginSubmit"
+          type="submit"
+          class="w-full rounded-xl bg-amber-500 py-3 text-sm font-semibold text-stone-950 transition hover:bg-amber-400"
+        >
+          Iniciar sesión
+        </button>
+        <p id="loginError" class="hidden text-center text-xs text-rose-400"></p>
+      </form>
+    </section>
+
+    <!-- Panel de Edición -->
+    <section id="dashboardSection" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-['Playfair_Display'] text-3xl font-bold text-white">
+            Gestionar Habitaciones
+          </h1>
+          <p class="mt-1 text-sm text-stone-400">
+            Cualquier cambio que guardes se refleja al instante en la página web.
+          </p>
+        </div>
+        <span id="userEmailBadge" class="rounded-full border border-stone-800 bg-stone-900 px-3 py-1 text-xs text-stone-300"></span>
+      </div>
+
+      <div id="globalToast" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300"></div>
+
+      <div id="adminRoomsList" class="space-y-8">
+        <p class="text-sm text-stone-400">Cargando habitaciones...</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import { supabase, isSupabaseConfigured } from '../lib/supabase';
+    import type { Habitacion } from '../data/habitaciones';
+
+    const notConfiguredBanner = document.getElementById('notConfiguredBanner')!;
+    const loginSection = document.getElementById('loginSection')!;
+    const dashboardSection = document.getElementById('dashboardSection')!;
+    const logoutBtn = document.getElementById('logoutBtn')!;
+    const loginForm = document.getElementById('loginForm') as HTMLFormElement;
+    const loginError = document.getElementById('loginError')!;
+    const userEmailBadge = document.getElementById('userEmailBadge')!;
+    const adminRoomsList = document.getElementById('adminRoomsList')!;
+    const globalToast = document.getElementById('globalToast')!;
+
+    function showToast(msg: string, isError = false) {
+      globalToast.textContent = msg;
+      globalToast.className = isError
+        ? 'rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-300'
+        : 'rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300';
+      globalToast.classList.remove('hidden');
+      setTimeout(() => globalToast.classList.add('hidden'), 4000);
+    }
+
+    async function loadRooms() {
+      if (!supabase) return;
+      const { data, error } = await supabase
+        .from('habitaciones')
+        .select('*')
+        .order('orden', { ascending: true });
+
+      if (error) {
+        adminRoomsList.innerHTML = `<p class="text-sm text-rose-400">Error al cargar habitaciones: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        adminRoomsList.innerHTML = `<p class="text-sm text-amber-300">No hay habitaciones en la base de datos. Ejecuta el archivo <code>supabase-setup.sql</code> en el SQL Editor de Supabase.</p>`;
+        return;
+      }
+
+      renderRooms(data as Habitacion[]);
+    }
+
+    function renderRooms(rooms: Habitacion[]) {
+      adminRoomsList.innerHTML = '';
+
+      rooms.forEach((hab) => {
+        const galeria: string[] = Array.isArray(hab.galeria) ? [...hab.galeria] : [];
+        let portada = hab.imagen || galeria[0] || '';
+
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-stone-800 bg-stone-900/70 p-6';
+
+        card.innerHTML = `
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-stone-800 pb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-amber-400">ID: ${hab.id}</span>
+              <h2 class="text-xl font-bold text-white">${hab.nombre}</h2>
+            </div>
+            <a href="/habitaciones/${hab.id}" target="_blank" class="text-xs text-stone-400 hover:text-amber-400">
+              Ver página pública ↗
+            </a>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-xs text-stone-400">Nombre</label>
+              <input data-field="nombre" type="text" value="${hab.nombre.replace(/"/g, '&quot;')}"
+                class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-stone-400">Precio por noche (COP)</label>
+              <input data-field="precio" type="number" step="1000" value="${hab.precio}"
+                class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3 py-2 text-sm font-semibold text-amber-400 focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-stone-400">Capacidad</label>
+              <input data-field="capacidad" type="text" value="${hab.capacidad.replace(/"/g, '&quot;')}"
+                class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs text-stone-400">Descripción corta (tarjeta principal)</label>
+              <textarea data-field="descripcion" rows="2"
+                class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">${hab.descripcion}</textarea>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-stone-400">Descripción larga (página de galería)</label>
+              <textarea data-field="descripcion_larga" rows="2"
+                class="w-full rounded-xl border border-stone-800 bg-stone-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">${hab.descripcion_larga}</textarea>
+            </div>
+          </div>
+
+          <!-- Galería de Fotos -->
+          <div class="mt-6 border-t border-stone-800 pt-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-white">Fotos de la habitación</h3>
+                <p class="text-xs text-stone-400">Sube fotos desde tu celular o PC. La marcada en dorado es la portada.</p>
+              </div>
+              <label class="cursor-pointer rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500 hover:text-stone-950">
+                + Subir foto
+                <input data-upload-input type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div data-gallery-grid class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+          </div>
+
+          <div class="mt-6 flex justify-end border-t border-stone-800 pt-4">
+            <button data-save-btn type="button"
+              class="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+              Guardar cambios
+            </button>
+          </div>
+        `;
+
+        const galleryGrid = card.querySelector<HTMLElement>('[data-gallery-grid]')!;
+        const uploadInput = card.querySelector<HTMLInputElement>('[data-upload-input]')!;
+        const saveBtn = card.querySelector<HTMLButtonElement>('[data-save-btn]')!;
+
+        function drawGallery() {
+          galleryGrid.innerHTML = '';
+          galeria.forEach((url, index) => {
+            const isCover = url === portada;
+            const item = document.createElement('div');
+            item.className = `relative overflow-hidden rounded-xl border-2 bg-stone-950 ${
+              isCover ? 'border-amber-500' : 'border-stone-800'
+            }`;
+            item.innerHTML = `
+              <img src="${url}" class="h-28 w-full object-cover" />
+              <div class="flex items-center justify-between gap-1 bg-stone-950/90 p-1.5 text-[11px]">
+                <button type="button" data-set-cover class="truncate font-medium ${
+                  isCover ? 'text-amber-400' : 'text-stone-400 hover:text-white'
+                }">
+                  ${isCover ? '★ Portada' : 'Usar portada'}
+                </button>
+                <button type="button" data-del-photo class="text-rose-400 hover:text-rose-300">
+                  Borrar
+                </button>
+              </div>
+            `;
+
+            item.querySelector('[data-set-cover]')?.addEventListener('click', () => {
+              portada = url;
+              // Mueve la portada al primer lugar de la galería
+              galeria.splice(index, 1);
+              galeria.unshift(url);
+              drawGallery();
+            });
+
+            item.querySelector('[data-del-photo]')?.addEventListener('click', () => {
+              galeria.splice(index, 1);
+              if (portada === url) portada = galeria[0] || '';
+              drawGallery();
+            });
+
+            galleryGrid.appendChild(item);
+          });
+        }
+
+        uploadInput.addEventListener('change', async () => {
+          if (!supabase || !uploadInput.files || uploadInput.files.length === 0) return;
+          const file = uploadInput.files[0];
+          const ext = file.name.split('.').pop() || 'jpg';
+          const filePath = `${hab.id}/${Date.now()}.${ext}`;
+
+          showToast('Subiendo foto...');
+          const { error: uploadError } = await supabase.storage
+            .from('habitaciones')
+            .upload(filePath, file, { upsert: true });
+
+          if (uploadError) {
+            showToast(`Error subiendo foto: ${uploadError.message}`, true);
+            return;
+          }
+
+          const { data: urlData } = supabase.storage.from('habitaciones').getPublicUrl(filePath);
+          galeria.push(urlData.publicUrl);
+          if (!portada) portada = urlData.publicUrl;
+          drawGallery();
+          uploadInput.value = '';
+          showToast('Foto subida. Haz clic en "Guardar cambios" para publicarla.');
+        });
+
+        saveBtn.addEventListener('click', async () => {
+          if (!supabase) return;
+          saveBtn.disabled = true;
+          saveBtn.textContent = 'Guardando...';
+
+          const nombre = card.querySelector<HTMLInputElement>('[data-field="nombre"]')!.value.trim();
+          const precio = Number(card.querySelector<HTMLInputElement>('[data-field="precio"]')!.value);
+          const capacidad = card.querySelector<HTMLInputElement>('[data-field="capacidad"]')!.value.trim();
+          const descripcion = card.querySelector<HTMLTextAreaElement>('[data-field="descripcion"]')!.value.trim();
+          const descripcion_larga = card.querySelector<HTMLTextAreaElement>('[data-field="descripcion_larga"]')!.value.trim();
+
+          const { error } = await supabase
+            .from('habitaciones')
+            .update({
+              nombre,
+              precio,
+              capacidad,
+              descripcion,
+              descripcion_larga,
+              imagen: portada || galeria[0] || '',
+              galeria,
+            })
+            .eq('id', hab.id);
+
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Guardar cambios';
+
+          if (error) {
+            showToast(`No se pudo guardar: ${error.message}`, true);
+          } else {
+            showToast(`¡${nombre} actualizada con éxito!`);
+          }
+        });
+
+        drawGallery();
+        adminRoomsList.appendChild(card);
+      });
+    }
+
+    async function init() {
+      if (!isSupabaseConfigured || !supabase) {
+        notConfiguredBanner.classList.remove('hidden');
+        loginSection.classList.add('hidden');
+        return;
+      }
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        loginSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        userEmailBadge.textContent = session.user.email || '';
+        loadRooms();
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!supabase) return;
+      loginError.classList.add('hidden');
+
+      const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+      const password = (document.getElementById('password') as HTMLInputElement).value;
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error || !data.session) {
+        loginError.textContent = 'Correo o contraseña incorrectos.';
+        loginError.classList.remove('hidden');
+        return;
+      }
+
+      loginSection.classList.add('hidden');
+      dashboardSection.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+      userEmailBadge.textContent = data.session.user.email || '';
+      loadRooms();
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      if (!supabase) return;
+      await supabase.auth.signOut();
+      window.location.reload();
+    });
+
+    init();
+  </script>
+</Layout>
