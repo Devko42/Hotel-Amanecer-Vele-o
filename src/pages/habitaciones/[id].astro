@@ -17,15 +17,15 @@ interface Props {
 const { hab } = Astro.props;
 const otrasHabitaciones = habitacionesDefault.filter((h) => h.id !== hab.id);
 const whatsappText = encodeURIComponent(
-  `Hola Hotel Ágata, me interesa la ${hab.nombre} ($${hab.precio.toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+  `Hola Hotel Amanecer Veleño, me interesa la ${hab.nombre} ($${hab.precio.toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
 );
 ---
 
-<Layout title={`${hab.nombre} | Hotel Ágata`}>
+<Layout title={`${hab.nombre} | Hotel Amanecer Veleño`}>
   <header class="sticky top-0 z-40 border-b border-stone-800/80 bg-stone-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
       <a href="/" class="font-['Playfair_Display'] text-2xl font-bold tracking-wide text-amber-400">
-        Hotel Ágata
+        Hotel Amanecer Veleño
       </a>
       <a
         href="/#habitaciones"
@@ -207,7 +207,7 @@ const whatsappText = encodeURIComponent(
 
         if (waBtn) {
           const txt = encodeURIComponent(
-            `Hola Hotel Ágata, me interesa la ${live.nombre} ($${Number(live.precio).toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+            `Hola Hotel Amanecer Veleño, me interesa la ${live.nombre} ($${Number(live.precio).toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
           );
           waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
         }

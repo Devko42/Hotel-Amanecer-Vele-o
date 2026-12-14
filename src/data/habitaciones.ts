@@ -11,7 +11,7 @@ export interface Habitacion {
   orden?: number;
 }
 
-// Número de WhatsApp del Hotel Ágata (sin + ni espacios)
+// Número de WhatsApp del Hotel Amanecer Veleño (sin + ni espacios)
 export const WHATSAPP_NUMBER = '573223210007';
 
 // Número de WhatsApp de DCR Studios (cámbialo por el tuyo si es diferente)
@@ -71,7 +71,7 @@ export const habitacionesDefault: Habitacion[] = [
   },
   {
     id: 'familiar',
-    nombre: 'Suite Familiar Ágata',
+    nombre: 'Suite Familiar Amanecer Veleño',
     precio: 240000,
     capacidad: 'Hasta 4 Personas',
     descripcion: 'Dos camas dobles, sala de estar privada, agua caliente y desayuno típico santandereano.',

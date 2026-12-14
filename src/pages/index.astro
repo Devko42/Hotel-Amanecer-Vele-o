@@ -4,12 +4,12 @@ import Footer from '../components/Footer.astro';
 import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
 ---
 
-<Layout title="Hotel Ágata | Vélez, Santander">
+<Layout title="Hotel Amanecer Veleño | Vélez, Santander">
   <!-- Navbar -->
   <header class="sticky top-0 z-40 border-b border-stone-800/80 bg-stone-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
       <a href="#" class="font-['Playfair_Display'] text-2xl font-bold tracking-wide text-amber-400">
-        Hotel Ágata
+        Hotel Amanecer Veleño
       </a>
       <nav class="hidden items-center gap-6 text-sm text-stone-300 md:flex">
         <a href="#habitaciones" class="transition hover:text-amber-400">Habitaciones</a>
@@ -50,7 +50,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
           Elegir fechas
         </a>
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Ágata, quiero consultar disponibilidad.')}`}
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Amanecer Veleño, quiero consultar disponibilidad.')}`}
           target="_blank"
           rel="noopener noreferrer"
           class="rounded-xl border border-stone-700 bg-stone-900/80 px-6 py-3.5 font-semibold text-white transition hover:border-emerald-500 hover:text-emerald-400"
@@ -278,7 +278,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
       </div>
       <div class="overflow-hidden rounded-2xl border border-stone-800 bg-stone-900">
         <iframe
-          title="Ubicación Hotel Ágata Vélez Santander"
+          title="Ubicación Hotel Amanecer Veleño Vélez Santander"
           src="https://www.google.com/maps?q=Carrera+6+%23+8A-20,+Velez,+Santander,+Colombia&output=embed"
           class="h-72 w-full border-0"
           loading="lazy"
@@ -292,7 +292,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
 
   <!-- Botón flotante de WhatsApp -->
   <a
-    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Ágata, necesito información sobre reservas.')}`}
+    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hola Hotel Amanecer Veleño, necesito información sobre reservas.')}`}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Contactar por WhatsApp"
@@ -498,7 +498,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
       const name = guestName.value.trim() || 'No especificado';
 
       const message =
-        `Hola Hotel Ágata, quiero hacer una reserva:\n` +
+        `Hola Hotel Amanecer Veleño, quiero hacer una reserva:\n` +
         `• Nombre: ${name}\n` +
         `• Habitación: ${roomLabel}\n` +
         `• Llegada: ${formatDate(checkinDate)}\n` +
