@@ -22,7 +22,7 @@ export const habitacionesDefault: Habitacion[] = [
   {
     id: 'estandar',
     nombre: 'Habitación Estándar',
-    precio: 120000,
+    precio: 45000,
     capacidad: '1 - 2 Personas',
     descripcion: 'Cama doble, baño privado, Wi-Fi de alta velocidad, TV y ventilación natural.',
     descripcion_larga:
@@ -35,19 +35,14 @@ export const habitacionesDefault: Habitacion[] = [
       'Ventilación natural',
       'Servicio de aseo diario',
     ],
-    imagen: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80',
-    galeria: [
-      'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80',
-    ],
+    imagen: "/estandar.jpg",
+     galeria: ["/estandar.jpg"],
     orden: 1,
   },
   {
     id: 'superior',
     nombre: 'Habitación Superior',
-    precio: 165000,
+    precio: 100000,
     capacidad: '2 Personas',
     descripcion: 'Cama Queen, balcón con vista a Vélez, escritorio de trabajo y desayuno incluido.',
     descripcion_larga:
@@ -60,19 +55,14 @@ export const habitacionesDefault: Habitacion[] = [
       'Baño privado con agua caliente',
       'Wi-Fi de alta velocidad y Smart TV',
     ],
-    imagen: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80',
-    galeria: [
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1200&q=80',
-    ],
+    imagen: "/suite.jpg",
+    galeria: ["/suite.jpg"],
     orden: 2,
   },
   {
     id: 'familiar',
     nombre: 'Suite Familiar Amanecer Veleño',
-    precio: 240000,
+    precio: 45000,
     capacidad: 'Hasta 4 Personas',
     descripcion: 'Dos camas dobles, sala de estar privada, agua caliente y desayuno típico santandereano.',
     descripcion_larga:
@@ -85,13 +75,8 @@ export const habitacionesDefault: Habitacion[] = [
       'Wi-Fi de alta velocidad y Smart TV',
       'Espacio para equipaje familiar',
     ],
-    imagen: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1000&q=80',
-    galeria: [
-      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=1200&q=80',
-    ],
+    imagen: "/familiar.jpg",
+     galeria: ["/familiar.jpg"],
     orden: 3,
   },
 ];
