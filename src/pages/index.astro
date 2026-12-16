@@ -30,7 +30,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
   <section class="relative overflow-hidden border-b border-zinc-800">
     <div
       class="absolute inset-0 bg-cover bg-center opacity-30"
-      style="background-image: url('/20260922_191254.jpg');"
+      style="background-image: url('/Portada.jpg');"
     >
     </div>
     <div class="relative mx-auto max-w-6xl px-4 py-24 md:py-32">
@@ -107,7 +107,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
                 <span data-room-price class="text-xl font-bold text-amber-400">
                   ${hab.precio.toLocaleString('es-CO')}
                 </span>
-                <span class="text-xs text-zinc-400"> / noche</span>
+                <span class="text-xs text-zinc-400"> / persona</span>
               </div>
               <a
                 href={`/habitaciones/${hab.id}`}
@@ -173,7 +173,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
                 <span class="h-3 w-3 rounded-full bg-amber-500"></span> Entrada / Salida
               </span>
               <span class="flex items-center gap-1.5">
-                <span class="h-3 w-3 rounded-full bg-amber-500/25"></span> Noches seleccionadas
+                <span class="h-3 w-3 rounded-full bg-amber-500/25"></span> personas seleccionadas
               </span>
             </div>
             <button id="clearDates" type="button" class="text-amber-400 hover:underline">
@@ -208,7 +208,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
               >
                 {habitacionesDefault.map((hab) => (
                   <option value={hab.id} data-price={hab.precio}>
-                    {hab.nombre} (${hab.precio.toLocaleString('es-CO')} / noche)
+                    {hab.nombre} (${hab.precio.toLocaleString('es-CO')} / persona)
                   </option>
                 ))}
               </select>
@@ -302,7 +302,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
     <span>WhatsApp</span>
   </a>
 
-  <script>
+<script>
     import { supabase } from '../lib/supabase';
     import { WHATSAPP_NUMBER } from '../data/habitaciones';
 
@@ -345,11 +345,12 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
         const nights = Math.round(
           (checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24)
         );
+        const guests = parseInt(guestsInput.value, 10) || 1;
         const selectedOption = roomSelect.options[roomSelect.selectedIndex];
-        const pricePerNight = Number(selectedOption.dataset.price || 0);
-        const total = nights * pricePerNight;
+        const pricePerPerson = Number(selectedOption.dataset.price || 0);
+        const total = nights * guests * pricePerPerson;
 
-        nightsSummary.textContent = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+        nightsSummary.textContent = `${nights} ${nights === 1 ? 'noche' : 'noches'} · ${guests} ${guests === 1 ? 'persona' : 'personas'}`;
         totalPrice.textContent = `$${total.toLocaleString('es-CO')} COP`;
       } else {
         nightsSummary.textContent = checkinDate ? 'Elige fecha de salida' : 'Selecciona tus fechas';
@@ -388,7 +389,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
         const opt = Array.from(roomSelect.options).find((o) => o.value === hab.id);
         if (opt) {
           opt.dataset.price = String(hab.precio);
-          opt.textContent = `${hab.nombre} ($${Number(hab.precio).toLocaleString('es-CO')} / noche)`;
+          opt.textContent = `${hab.nombre} ($${Number(hab.precio).toLocaleString('es-CO')} / persona)`;
         }
       });
 
@@ -482,6 +483,7 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
     });
 
     roomSelect.addEventListener('change', updateSummary);
+    guestsInput.addEventListener('change', updateSummary);
 
     document.getElementById('whatsappReserveBtn')?.addEventListener('click', () => {
       if (!checkinDate || !checkoutDate) {
@@ -493,9 +495,10 @@ import { habitacionesDefault, WHATSAPP_NUMBER } from '../data/habitaciones';
       const nights = Math.round(
         (checkoutDate.getTime() - checkinDate.getTime()) / (1000 * 60 * 60 * 24)
       );
+      const guests = parseInt(guestsInput.value, 10) || 1;
       const selectedOption = roomSelect.options[roomSelect.selectedIndex];
       const roomLabel = selectedOption.textContent?.trim() || 'Habitación';
-      const total = nights * Number(selectedOption.dataset.price || 0);
+      const total = nights * guests * Number(selectedOption.dataset.price || 0);
       const name = guestName.value.trim() || 'No especificado';
 
       const message =

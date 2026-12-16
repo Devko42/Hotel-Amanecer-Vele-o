@@ -17,7 +17,7 @@ interface Props {
 const { hab } = Astro.props;
 const otrasHabitaciones = habitacionesDefault.filter((h) => h.id !== hab.id);
 const whatsappText = encodeURIComponent(
-  `Hola Hotel Amanecer Veleño, me interesa la ${hab.nombre} ($${hab.precio.toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+  `Hola Hotel Amanecer Veleño, me interesa la ${hab.nombre} ($${hab.precio.toLocaleString('es-CO')} / persona). ¿Tienen disponibilidad?`
 );
 ---
 
@@ -47,7 +47,7 @@ const whatsappText = encodeURIComponent(
         </h1>
       </div>
       <div class="text-left md:text-right">
-        <span class="block text-xs text-zinc-400">Tarifa por noche</span>
+        <span class="block text-xs text-zinc-400">Tarifa por persona</span>
         <span class="text-3xl font-bold text-amber-400">
           <span id="roomPrice">${hab.precio.toLocaleString('es-CO')}</span>{' '}
           <span class="text-sm font-normal text-zinc-400">COP</span>
@@ -148,7 +148,7 @@ const whatsappText = encodeURIComponent(
               <h3 data-other-name class="font-bold text-white group-hover:text-amber-400">{otra.nombre}</h3>
               <p class="mt-1 text-xs text-zinc-400">{otra.capacidad}</p>
               <span data-other-price class="mt-2 text-sm font-semibold text-amber-400">
-                ${otra.precio.toLocaleString('es-CO')} / noche
+                ${otra.precio.toLocaleString('es-CO')} / persona
               </span>
             </div>
           </a>
@@ -207,7 +207,7 @@ const whatsappText = encodeURIComponent(
 
         if (waBtn) {
           const txt = encodeURIComponent(
-            `Hola Hotel Amanecer Veleño, me interesa la ${live.nombre} ($${Number(live.precio).toLocaleString('es-CO')} / noche). ¿Tienen disponibilidad?`
+            `Hola Hotel Amanecer Veleño, me interesa la ${live.nombre} ($${Number(live.precio).toLocaleString('es-CO')} / persona). ¿Tienen disponibilidad?`
           );
           waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${txt}`;
         }
@@ -244,7 +244,7 @@ const whatsappText = encodeURIComponent(
         if (img && otra.imagen) img.src = otra.imagen;
         if (name && otra.nombre) name.textContent = otra.nombre;
         if (price && typeof otra.precio === 'number') {
-          price.textContent = `$${otra.precio.toLocaleString('es-CO')} / noche`;
+          price.textContent = `$${otra.precio.toLocaleString('es-CO')} / persona`;
         }
       });
     }
