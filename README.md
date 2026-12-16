@@ -1,7 +1,7 @@
 # Hotel Ágata — Vélez, Santander (con Panel `/admin`)
 
 Proyecto web en **Astro + Tailwind CSS + Supabase** con:
-- Calendario interactivo de reservas con envío directo a WhatsApp (`+57 322 321 0007`).
+- Calendario interactivo de reservas con envío directo a WhatsApp (`+57 311 567 1610`).
 - Páginas individuales de galería para cada habitación (`/habitaciones/estandar`, `/superior`, `/familiar`).
 - Footer con enlace *Desarrollado por DCR Studios* hacia tu WhatsApp.
 - Panel `/admin` con inicio de sesión para editar precios, textos y subir/borrar fotos en vivo.
