@@ -15,7 +15,7 @@ export interface Habitacion {
 export const WHATSAPP_NUMBER = '573115671610';
 
 // Número de WhatsApp de DCR Studios (cámbialo por el tuyo si es diferente)
-export const DCR_WHATSAPP_NUMBER = '573115671610';
+export const DCR_WHATSAPP_NUMBER = '573223210007';
 
 // Datos iniciales de respaldo (se muestran mientras carga Supabase o si aún no lo configuras)
 export const habitacionesDefault: Habitacion[] = [
