@@ -6,7 +6,7 @@ import Layout from '../layouts/Layout.astro';
   <header class="sticky top-0 z-40 border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
       <div class="flex items-center gap-3">
-        <a href="/" class="font-['Playfair_Display'] text-xl font-bold text-sky-400">
+        <a href="/" class="font-['Playfair_Display'] text-xl font-bold text-amber-400">
           Hotel Amanecer Veleño
         </a>
         <span class="rounded-md bg-zinc-800 px-2 py-0.5 text-xs text-zinc-300">Admin</span>
@@ -28,14 +28,14 @@ import Layout from '../layouts/Layout.astro';
     <!-- Aviso si aún no está configurado .env -->
     <div
       id="notConfiguredBanner"
-      class="hidden rounded-2xl border border-sky-500/40 bg-sky-500/10 p-6 text-sm text-sky-200"
+      class="hidden rounded-2xl border border-amber-500/40 bg-amber-500/10 p-6 text-sm text-amber-200"
     >
-      <h2 class="text-lg font-bold text-sky-400">Falta conectar Supabase</h2>
+      <h2 class="text-lg font-bold text-amber-400">Falta conectar Supabase</h2>
       <p class="mt-2">
         Para activar el inicio de sesión y guardar precios/fotos en vivo, crea el archivo
-        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-sky-300">.env</code> con
-        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-sky-300">PUBLIC_SUPABASE_URL</code> y
-        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-sky-300">PUBLIC_SUPABASE_ANON_KEY</code>
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-amber-300">.env</code> con
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-amber-300">PUBLIC_SUPABASE_URL</code> y
+        <code class="rounded bg-zinc-900 px-1.5 py-0.5 text-amber-300">PUBLIC_SUPABASE_ANON_KEY</code>
         (consulta los pasos en <code class="rounded bg-zinc-900 px-1.5 py-0.5">README.md</code>).
       </p>
     </div>
@@ -55,7 +55,7 @@ import Layout from '../layouts/Layout.astro';
             type="email"
             required
             placeholder="admin@hotelagata.com"
-            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none"
+            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
           />
         </div>
         <div>
@@ -65,13 +65,13 @@ import Layout from '../layouts/Layout.astro';
             type="password"
             required
             placeholder="••••••••"
-            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-sky-500 focus:outline-none"
+            class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none"
           />
         </div>
         <button
           id="loginSubmit"
           type="submit"
-          class="w-full rounded-xl bg-sky-500 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-sky-400"
+          class="w-full rounded-xl bg-amber-500 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-400"
         >
           Iniciar sesión
         </button>
@@ -137,7 +137,7 @@ import Layout from '../layouts/Layout.astro';
       }
 
       if (!data || data.length === 0) {
-        adminRoomsList.innerHTML = `<p class="text-sm text-sky-300">No hay habitaciones en la base de datos. Ejecuta el archivo <code>supabase-setup.sql</code> en el SQL Editor de Supabase.</p>`;
+        adminRoomsList.innerHTML = `<p class="text-sm text-amber-300">No hay habitaciones en la base de datos. Ejecuta el archivo <code>supabase-setup.sql</code> en el SQL Editor de Supabase.</p>`;
         return;
       }
 
@@ -157,10 +157,10 @@ import Layout from '../layouts/Layout.astro';
         card.innerHTML = `
           <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
             <div>
-              <span class="text-xs uppercase tracking-wider text-sky-400">ID: ${hab.id}</span>
+              <span class="text-xs uppercase tracking-wider text-amber-400">ID: ${hab.id}</span>
               <h2 class="text-xl font-bold text-white">${hab.nombre}</h2>
             </div>
-            <a href="/habitaciones/${hab.id}" target="_blank" class="text-xs text-zinc-400 hover:text-sky-400">
+            <a href="/habitaciones/${hab.id}" target="_blank" class="text-xs text-zinc-400 hover:text-amber-400">
               Ver página pública ↗
             </a>
           </div>
@@ -169,17 +169,17 @@ import Layout from '../layouts/Layout.astro';
             <div>
               <label class="mb-1 block text-xs text-zinc-400">Nombre</label>
               <input data-field="nombre" type="text" value="${hab.nombre.replace(/"/g, '&quot;')}"
-                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
             </div>
             <div>
               <label class="mb-1 block text-xs text-zinc-400">Precio por noche (COP)</label>
               <input data-field="precio" type="number" step="1000" value="${hab.precio}"
-                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm font-semibold text-sky-400 focus:border-sky-500 focus:outline-none" />
+                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm font-semibold text-amber-400 focus:border-amber-500 focus:outline-none" />
             </div>
             <div>
               <label class="mb-1 block text-xs text-zinc-400">Capacidad</label>
               <input data-field="capacidad" type="text" value="${hab.capacidad.replace(/"/g, '&quot;')}"
-                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none" />
+                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none" />
             </div>
           </div>
 
@@ -187,12 +187,12 @@ import Layout from '../layouts/Layout.astro';
             <div>
               <label class="mb-1 block text-xs text-zinc-400">Descripción corta (tarjeta principal)</label>
               <textarea data-field="descripcion" rows="2"
-                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none">${hab.descripcion}</textarea>
+                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">${hab.descripcion}</textarea>
             </div>
             <div>
               <label class="mb-1 block text-xs text-zinc-400">Descripción larga (página de galería)</label>
               <textarea data-field="descripcion_larga" rows="2"
-                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-sky-500 focus:outline-none">${hab.descripcion_larga}</textarea>
+                class="w-full rounded-xl border border-zinc-800 bg-zinc-950 px-3 py-2 text-sm text-white focus:border-amber-500 focus:outline-none">${hab.descripcion_larga}</textarea>
             </div>
           </div>
 
@@ -203,7 +203,7 @@ import Layout from '../layouts/Layout.astro';
                 <h3 class="text-sm font-semibold text-white">Fotos de la habitación</h3>
                 <p class="text-xs text-zinc-400">Sube fotos desde tu celular o PC. La marcada en dorado es la portada.</p>
               </div>
-              <label class="cursor-pointer rounded-xl border border-sky-500/50 bg-sky-500/10 px-4 py-2 text-xs font-semibold text-sky-300 transition hover:bg-sky-500 hover:text-zinc-950">
+              <label class="cursor-pointer rounded-xl border border-amber-500/50 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-300 transition hover:bg-amber-500 hover:text-zinc-950">
                 + Subir foto
                 <input data-upload-input type="file" accept="image/*" class="hidden" />
               </label>
@@ -229,13 +229,13 @@ import Layout from '../layouts/Layout.astro';
             const isCover = url === portada;
             const item = document.createElement('div');
             item.className = `relative overflow-hidden rounded-xl border-2 bg-zinc-950 ${
-              isCover ? 'border-sky-500' : 'border-zinc-800'
+              isCover ? 'border-amber-500' : 'border-zinc-800'
             }`;
             item.innerHTML = `
               <img src="${url}" class="h-28 w-full object-cover" />
               <div class="flex items-center justify-between gap-1 bg-zinc-950/90 p-1.5 text-[11px]">
                 <button type="button" data-set-cover class="truncate font-medium ${
-                  isCover ? 'text-sky-400' : 'text-zinc-400 hover:text-white'
+                  isCover ? 'text-amber-400' : 'text-zinc-400 hover:text-white'
                 }">
                   ${isCover ? '★ Portada' : 'Usar portada'}
                 </button>
